@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Simple Notes",
+  "version": "1.0",
+  "description": "A simple notes extension that saves your notes using chrome.storage.local",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icons8-notes-24.png",
+      "48": "images/icons8-notes-24.png",
+      "128": "images/icons8-notes-24.png"
+    }
+  },
+  "permissions": ["storage"],
+  "web_accessible_resources": [{
+    "resources": ["notes.html"],
+    "matches": ["<all_urls>"]
+  }],
+  "icons": {
+    "16": "images/icons8-notes-24.png",
+    "48": "images/icons8-notes-24.png",
+    "128": "images/icons8-notes-24.png"
+  }
+}

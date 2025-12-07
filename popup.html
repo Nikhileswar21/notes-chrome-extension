@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Notes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --primary-color: #4a6cf7;
+      --danger-color: #ff4d4f;
+      --success-color: #52c41a;
+      --text-color: #333;
+      --text-light: #666;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --border-color: #e8e8e8;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      width: 320px;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-container {
+      margin-bottom: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      resize: none;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+    }
+
+    .button-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 100px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    button i {
+      font-size: 14px;
+    }
+
+    #saveBtn {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    #saveBtn:hover {
+      background-color: #3a5bd9;
+      transform: translateY(-1px);
+    }
+
+    #viewAllBtn {
+      background-color: #f0f2f5;
+      color: var(--text-color);
+    }
+
+    #viewAllBtn:hover {
+      background-color: #e4e6e9;
+      transform: translateY(-1px);
+    }
+
+    #clearBtn {
+      background-color: #fff1f0;
+      color: var(--danger-color);
+      border: 1px solid #ffccc7;
+    }
+
+    #clearBtn:hover {
+      background-color: #ffccc7;
+      transform: translateY(-1px);
+    }
+
+    #status {
+      height: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--success-color);
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+
+    #status.error {
+      color: var(--danger-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-sticky-note"></i> Simple Notes</h1>
+    <div class="note-container">
+      <textarea id="noteText" placeholder="Type your note here..."></textarea>
+    </div>
+    <div class="button-container">
+      <button id="saveBtn"><i class="fas fa-save"></i> Save</button>
+      <button id="viewAllBtn"><i class="fas fa-list"></i> View All</button>
+      <button id="clearBtn"><i class="fas fa-trash-alt"></i> Clear</button>
+    </div>
+    <div id="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
